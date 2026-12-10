@@ -615,7 +615,8 @@ function sellerApplicationModal(){
 
 const ERR_MAP={"auth/email-already-in-use":"errEmailInUse","auth/invalid-email":"errInvalidEmail","auth/weak-password":"errWeakPassword","auth/user-not-found":"errUserNotFound","auth/wrong-password":"errWrongPassword","auth/invalid-credential":"errInvalidCredential","permission-denied":"errPermissionDenied","auth/user-mismatch":"errUserMismatch","auth/too-many-requests":"errTooMany","auth/network-request-failed":"errNetwork"};
 function firebaseError(err){const code=err&&err.code;const key=ERR_MAP[code];return key?t(key):(err&&err.message)||t("errGeneric")}
-function setCloudUser(fbUser,profile){cloudAdmin=profile.role==="admin";user={id:fbUser.uid,name:profile.name||fbUser.displayName||fbUser.email,email:fbUser.email,role:profile.role||"customer",storeName:profile.storeName||"",phone:profile.phone||""};db.session=user.id;save();refreshAccount()}
+var ADMIN_EMAIL="mustafeh026@gmail.com";
+function setCloudUser(fbUser,profile){const isAdm=String(fbUser.email||"").toLowerCase()===ADMIN_EMAIL;let role=profile.role||"customer";if(isAdm)role="admin";else if(role==="admin")role="customer";cloudAdmin=isAdm;user={id:fbUser.uid,name:profile.name||fbUser.displayName||fbUser.email,email:fbUser.email,role:role,storeName:profile.storeName||"",phone:profile.phone||""};db.session=user.id;save();refreshAccount()}
 function refreshAccount(){$("accountBtn").textContent=user?String(user.name||user.email||t("account")).split(" ")[0]:t("account");$("adminBtn").classList.toggle("hidden",!(user&&user.role==="admin"&&cloudAdmin));$("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0)}
 function logout(){ordUnsubs.forEach(u=>u());ordUnsubs=[];myLikes.clear();likeChecked.clear();db.orders=[];user=null;db.session=null;cloudAdmin=false;adminUnlocked=false;$("sideMenu").classList.remove("open");if(cloudAuth)cloudAuth.signOut().catch(()=>{});save();close();showGate();toast(t("loggedOut"))}
 
