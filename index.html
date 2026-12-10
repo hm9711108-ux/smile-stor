@@ -80,6 +80,12 @@
 <footer class="footer" id="footer"><div class="wrap"><b>Smile Store</b><p data-i18n="footerP">منصة تجريبية متعددة البائعين — البيانات محفوظة بأمان.</p><small><span data-i18n="footerRightsPrefix">©</span> <span id="year"></span> Smile Store. <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></small></div></footer>
 </div>
 <div id="modalRoot"></div><div id="toast" class="toast"></div>
+<script>
+window.__bootErr=function(m){var l=document.getElementById('authLoading');if(l&&!l.classList.contains('hidden')){var d=document.getElementById('bootErr');if(!d){d=document.createElement('div');d.id='bootErr';d.style.cssText='max-width:92%;direction:ltr;font-size:12px;color:#d92d20;margin-top:14px;text-align:center;word-break:break-word';l.appendChild(d)}d.textContent=m}};
+window.addEventListener('error',function(e){__bootErr('Error: '+(e.message||'unknown')+(e.lineno?' (line '+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',function(e){__bootErr('Error: '+String((e.reason&&e.reason.message)||e.reason))});
+setTimeout(function(){__bootErr('Still loading... check your internet connection, then reload the page (Ctrl+F5).')},12000);
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -344,7 +350,7 @@ function showApp(){
  $("appRoot").classList.remove("hidden");
  refreshAccount();
  render();
- startProductsSync();startLikesSync();startOrdersSync();trackVisit();loadQuota();
+ [startProductsSync,startLikesSync,startOrdersSync,trackVisit,loadQuota].forEach(f=>{try{f()}catch(e){console.warn(e)}});
 }
 function showGate(){
  $("authLoading").classList.add("hidden");
