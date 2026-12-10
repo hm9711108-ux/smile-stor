@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827"><title>Smile Store</title>
-<meta name="description" content="Smile Store — سوقك في مكان واحد">
+<meta name="description" content="Smile Store — سوق إلكتروني متعدد المتاجر، اكتشف المنتجات والعروض وتسوق بسهولة.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Smile Store">
 <meta property="og:title" content="Smile Store"><meta property="og:description" content="سوقك في مكان واحد">
 <meta property="og:url" content="https://hm9711108-ux.github.io/smile-stor/"><meta property="og:locale" content="ar_AR">
@@ -64,6 +64,58 @@ html[lang=en] .ar-t,html[lang=ar] .en-t{display:none}
 .dl-info{background:var(--statBg);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0;line-height:2}
 .dl-info div{display:flex;justify-content:space-between}
 .dl-info .free{color:var(--green);font-weight:800}
+
+/* Smile Store - Amazon-inspired storefront refresh */
+:root{--navy:#131921;--navy2:#232f3e;--gold:#febd69;--gold2:#f3a847;--bg:#eaeded;--card:#fff;--photoBg:#f7f8f8;--statBg:#f7f8f8;--text:#0f1111;--muted:#565959;--line:#d5d9d9;--inputBorder:#a6a6a6;--green:#067d62;--red:#b12704;--shadow:0 2px 9px #00000012}
+:root[data-theme="dark"]{--navy:#101820;--navy2:#1d2935;--gold:#febd69;--gold2:#f3a847;--bg:#0e141b;--card:#18222d;--photoBg:#202c38;--statBg:#202c38;--text:#f2f4f5;--muted:#aab4bd;--line:#34414e;--inputBorder:#536170;--green:#4fc7a1;--red:#ff806d;--shadow:0 4px 18px #0008}
+body{background:var(--bg);color:var(--text)}
+.top{background:var(--navy);box-shadow:0 2px 8px #0003}
+.top-main{min-height:70px;gap:14px}.logo{color:#fff}
+.logo-icon{background:var(--gold)!important;color:#111!important;border-radius:8px!important}
+.search{background:#fff;border:3px solid transparent;border-radius:7px;overflow:hidden;transition:border-color .18s}
+.search:focus-within{border-color:var(--gold)}.search input{color:#111;background:#fff}
+.search button{background:var(--gold);color:#111;border-radius:0;font-weight:900}
+.head-btn{border:1px solid #64717d;background:transparent;color:#fff;border-radius:5px}
+.head-btn:hover{border-color:var(--gold);color:var(--gold)}
+.nav{background:var(--navy2);border-top:1px solid #ffffff18}.nav .wrap{min-height:40px}
+.nav a{color:#fff;font-weight:700}.nav a:hover{color:var(--gold)}
+main.wrap{max-width:1440px}.perks{margin-top:14px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:7px;color:var(--text);box-shadow:var(--shadow)}
+.hero{border-radius:8px;background:linear-gradient(105deg,#172536,#344d63 65%,#f4a64a);color:#fff;box-shadow:var(--shadow)}
+.hero em{color:#ffd28e}.hero .primary,.primary,.submit{background:var(--gold)!important;color:#111!important;border-radius:6px!important;font-weight:900;box-shadow:none}
+.hero .primary:hover,.primary:hover,.submit:hover{background:#f3a847!important;transform:translateY(-1px)}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow)}
+.feature .ico{color:#c45500}.section-title h2{font-size:clamp(19px,2.2vw,27px);font-weight:900}
+.tag{color:#c45500;font-weight:900}.categories{gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow);transition:.18s}
+.cat:hover,.cat.active{border-color:#e47911;background:#fff7ed;color:#111;transform:translateY(-2px)}
+:root[data-theme="dark"] .cat:hover,:root[data-theme="dark"] .cat.active{background:#3b2b1b;color:#fff}
+.promo{background:linear-gradient(100deg,#fff 0%,#fff7ed 60%,#ffe0b2);color:#111;border:1px solid #f3c48b;border-radius:8px;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .promo{background:linear-gradient(100deg,#1c2834,#382b1d);color:var(--text);border-color:#76522d}
+.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:7px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0000001c}
+.photo{height:205px;background:var(--photoBg);border-bottom:1px solid var(--line);padding:12px}
+.photo img{mix-blend-mode:multiply;transition:transform .25s}
+:root[data-theme="dark"] .photo img{mix-blend-mode:normal}.card:hover .photo img{transform:scale(1.045)}
+.card-body{padding:13px}.card h3{font-size:14px;line-height:1.7;min-height:46px;font-weight:800}
+.seller{color:var(--muted)}.rating{color:#de7921;letter-spacing:1px}
+.price{color:var(--red);font-size:17px;font-weight:900}.price small{color:var(--green);font-size:10px}
+.add{background:var(--gold)!important;color:#111!important;border-radius:20px!important;font-weight:800}
+.add:hover{background:#f3a847!important}.more{border-radius:20px!important}
+.off-badge{background:#cc0c39}.seller-banner{background:linear-gradient(105deg,#232f3e,#354b61);border-radius:8px;color:#fff}
+.seller-banner .tag{color:#ffd28e}.seller-banner .light{background:var(--gold);color:#111;border-radius:6px;font-weight:900}
+.footer{background:var(--navy);color:#fff;border-top:4px solid var(--gold)}
+.overlay .modal{border-radius:10px}.field input,.field textarea,.field select,select{border-radius:5px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f3a847;outline-offset:2px}
+.tablewrap{border:1px solid var(--line);border-radius:8px}
+.ss-assurance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.ss-assurance>div{display:flex;flex-direction:column;gap:3px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow)}
+.ss-assurance b{font-size:12px}.ss-assurance small{font-size:10px;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:180px}}
+@media(max-width:700px){.ss-assurance{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ss-assurance>div{padding:10px}}
+@media(max-width:560px){.top-main{gap:8px}.head-actions{gap:5px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:155px;padding:8px}.card-body{padding:10px}.card h3{font-size:12px;min-height:42px}.price{font-size:15px}.hero{background:linear-gradient(130deg,#172536,#344d63 70%,#bd762c)}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -127,10 +179,16 @@ Promise.race([f,new Promise(function(r){setTimeout(r,700)})]).then(start,start);
 <div class="perks"><div class="perk">🚚 <span id="perkDeliv">توصيل مجاني لأول طلبية</span></div><div class="perk">🎁 <span id="perkPrize">جائزة لأول 3 عمليات شراء ناجحة</span></div></div>
  <section class="hero"><div class="hero-copy"><span class="tag" data-i18n="heroTag">تجربة تسوق مختلفة</span><h1><span data-i18n="heroTitle1">كل ما تبحث عنه،</span><br><em data-i18n="heroTitleEm">في مكان واحد.</em></h1><p data-i18n="heroP">اكتشف منتجات متنوعة من متاجر متعددة، قارن الأسعار، وتسوق بسهولة من مكانك.</p><button class="primary" id="heroCta" data-i18n="heroCta">ابدأ التسوق ←</button></div><div class="hero-visual"><div class="orb">🛍️</div><div class="float one" data-i18n="floatOne">✨ عروض مميزة</div><div class="float two" data-i18n="floatTwo">🏪 متاجر متنوعة</div></div></section>
  <section class="features"><div class="feature"><span class="ico">🚚</span><span><b data-i18n="featDeliveryT">توصيل مرن</b><small data-i18n="featDeliveryS">حسب منطقتك والبائع</small></span></div><div class="feature"><span class="ico">🔒</span><span><b data-i18n="featSecureT">تجربة آمنة</b><small data-i18n="featSecureS">بيانات محفوظة بأمان</small></span></div><div class="feature"><span class="ico">🏪</span><span><b data-i18n="featStoresT">متاجر متعددة</b><small data-i18n="featStoresS">خيارات أكثر للتسوق</small></span></div><div class="feature"><span class="ico">💬</span><span><b data-i18n="featSupportT">خدمة العملاء</b><small data-i18n="featSupportS">تواصل معنا عند الحاجة</small></span></div></section>
- <section class="section" id="categories"><div class="section-title"><div><span class="tag" data-i18n="catsTag">اكتشف تشكيلتنا</span><h2 data-i18n="catsTitle">تسوق حسب القسم</h2></div></div><div class="categories" id="categoryList">
+  <section class="ss-assurance" aria-label="Shopping benefits">
+   <div><b><span class="ar-t">🛡️ تسوق بثقة</span><span class="en-t">🛡️ Shop with confidence</span></b><small><span class="ar-t">متاجر وبائعون ضمن منصة واحدة</span><span class="en-t">Multiple stores in one marketplace</span></small></div>
+   <div><b><span class="ar-t">🚚 خيارات توصيل</span><span class="en-t">🚚 Delivery options</span></b><small><span class="ar-t">تفاصيل التوصيل قبل تأكيد الطلب</span><span class="en-t">Delivery details before checkout</span></small></div>
+   <div><b><span class="ar-t">💬 تواصل مباشر</span><span class="en-t">💬 Direct contact</span></b><small><span class="ar-t">تواصل مع البائع عبر واتساب عند توفره</span><span class="en-t">Contact sellers on WhatsApp when available</span></small></div>
+   <div><b><span class="ar-t">📦 متابعة الطلب</span><span class="en-t">📦 Order tracking</span></b><small><span class="ar-t">تابع حالة طلباتك من حسابك</span><span class="en-t">Track your orders from your account</span></small></div>
+  </section>
+  <section class="section" id="categories"><div class="section-title"><div><span class="tag" data-i18n="catsTag">اكتشف تشكيلتنا</span><h2 data-i18n="catsTitle">تسوق حسب القسم</h2></div></div><div class="categories" id="categoryList">
  <button class="cat active" data-cat="all"><span>✦</span><span data-i18n="catAll">الكل</span></button><button class="cat" data-cat="electronics"><span>📱</span><span data-i18n="catElectronics">إلكترونيات</span></button><button class="cat" data-cat="fashion"><span>👕</span><span data-i18n="catFashion">أزياء</span></button><button class="cat" data-cat="home"><span>🏠</span><span data-i18n="catHome">المنزل</span></button><button class="cat" data-cat="beauty"><span>✨</span><span data-i18n="catBeauty">الجمال</span></button><button class="cat" data-cat="sports"><span>⚽</span><span data-i18n="catSports">رياضة</span></button><button class="cat" data-cat="other"><span>📦</span><span data-i18n="catOther">أخرى</span></button></div></section>
  <section class="section" id="offers"><div class="promo"><div><span class="tag" data-i18n="offersTag">اختيارات مميزة</span><h2 data-i18n="offersTitle">اكتشف شيئاً جديداً اليوم</h2><p data-i18n="offersP">تسوق من البائعين المشاركين في سوق واحد.</p></div><span class="big">🎁</span></div></section>
- <section class="section" id="products"><div class="section-title"><div><span class="tag" data-i18n="productsTag">منتجات مختارة</span><h2 data-i18n="productsTitle">أحدث المنتجات</h2><p data-i18n="productsP">المنتجات المعروضة تجريبية ويمكن تعديلها من لوحة الإدارة.</p></div><div class="filters"><select id="sort"><option value="new" data-i18n="sortNew">الأحدث</option><option value="low" data-i18n="sortLow">السعر الأقل</option><option value="high" data-i18n="sortHigh">السعر الأعلى</option></select></div></div><div class="grid" id="productGrid"></div></section>
+ <section class="section" id="products"><div class="section-title"><div><span class="tag" data-i18n="productsTag">منتجات مختارة</span><h2 data-i18n="productsTitle">أحدث المنتجات</h2><p data-i18n="productsP">المنتجات المعروضة تجريبية ويمكن تعديلها من لوحة الإدارة.</p></div><div class="filters"><select id="sort"><option value="new" data-i18n="sortNew">الأحدث</option><option value="low" data-i18n="sortLow">السعر الأقل</option><option value="high" data-i18n="sortHigh">السعر الأعلى</option><option value="discount">أعلى خصم / Top discount</option></select></div></div><div class="grid" id="productGrid"></div></section>
  <section class="seller-banner" id="seller"><div><span class="tag" data-i18n="sellerTag">لأصحاب المتاجر</span><h2 data-i18n="sellerTitle">هل تريد بيع منتجاتك معنا؟</h2><p data-i18n="sellerP">أنشئ حساب بائع وابدأ بإضافة منتجاتك إلى السوق.</p></div><button class="light" id="sellerJoin" data-i18n="sellerJoin">انضم كبائع الآن</button></section>
 </main>
 <footer class="footer" id="footer"><div class="wrap"><b>Smile Store</b><p data-i18n="footerP">منصة تجريبية متعددة البائعين — البيانات محفوظة بأمان.</p><small><span data-i18n="footerRightsPrefix">©</span> <span id="year"></span> Smile Store. <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></small></div></footer>
@@ -365,6 +423,12 @@ function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function uid(prefix="id"){return prefix+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
 function money(n){n=Number(n)||0;if(lang==="en")return new Intl.NumberFormat("en-US").format(n)+" SDG";return new Intl.NumberFormat("ar-EG").format(n)+" ج.س"}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeImageURL(value=""){
+  const raw=String(value||"").trim();
+  if(/^https:\/\//i.test(raw))return esc(raw);
+  if(/^data:image\/(png|jpeg|jpg|webp);base64,[a-z0-9+/=]+$/i.test(raw))return raw;
+  return "";
+}
 function toast(s){let t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function getCart(){try{return JSON.parse(localStorage.getItem(KEY+"_cart")||"[]")}catch(e){return[]}}
 let cart=getCart();function saveCart(){localStorage.setItem(KEY+"_cart",JSON.stringify(cart));$("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0)}
@@ -426,13 +490,13 @@ function loadPrizes(){if(pendingP)setTimeout(()=>{if(pendingP){pendingP=null;toa
 new MutationObserver(paintPerks).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function render(){
  let list=db.products.filter(p=>p.active!==false&&(category==="all"||p.category===category)&&(`${p.name} ${p.description||""} ${p.sellerName||""}`).toLowerCase().includes(term.toLowerCase()));
- let sort=$("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="new")list.sort((a,b)=>b.created-a.created);
- $("productGrid").innerHTML=list.length?list.map(p=>`<article class="card">${p.discount>0?`<span class="off-badge">-${p.discount}%</span>`:""}<button class="lk ${myLikes.has(p.id)?"on":""}" data-like="${p.id}">♥ ${likeCount(p.id)}</button><div class="photo">${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:`<span class="emoji">${p.emoji||"📦"}</span>`}</div><div class="card-body"><h3>${esc(p.name)}</h3><div class="seller">🏪 ${esc(p.sellerName||t("participatingSeller"))} · ${catName(p.category)||t("catOther")}</div><div class="rating">★★★★★ <span style="color:#98a2b3">${t("demoProduct")}</span></div><div class="price">${priceHTML(p)} <small>${p.stock>0?t("inStock"):t("outOfStock")}</small></div><div class="actions"><button class="add" data-add="${p.id}" ${p.stock<=0?"disabled":""}>${t("addToCart")}</button><button class="more" data-more="${p.id}">${t("details")}</button><button class="more" data-share="${p.id}" title="${L("مشاركة","Share")}">🔗</button>${waBtn(p)}</div></div></article>`).join(""):`<div class="empty">${t("noProducts")}</div>`;
+ let sort=$("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="discount")list.sort((a,b)=>(Number(b.discount)||0)-(Number(a.discount)||0));if(sort==="new")list.sort((a,b)=>(Number(b.created)||0)-(Number(a.created)||0));
+ $("productGrid").innerHTML=list.length?list.map(p=>`<article class="card">${p.discount>0?`<span class="off-badge">-${p.discount}%</span>`:""}<button class="lk ${myLikes.has(p.id)?"on":""}" data-like="${esc(p.id)}">♥ ${likeCount(p.id)}</button><div class="photo">${p.image?`<img src="${safeImageURL(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:`<span class="emoji">${p.emoji||"📦"}</span>`}</div><div class="card-body"><h3>${esc(p.name)}</h3><div class="seller">🏪 ${esc(p.sellerName||t("participatingSeller"))} · ${catName(p.category)||t("catOther")}</div><div class="rating">★★★★★ <span style="color:#98a2b3">${t("demoProduct")}</span></div><div class="price">${priceHTML(p)} <small>${p.stock>0?t("inStock"):t("outOfStock")}</small></div><div class="actions"><button class="add" data-add="${esc(p.id)}" ${p.stock<=0?"disabled":""}>${t("addToCart")}</button><button class="more" data-more="${esc(p.id)}">${t("details")}</button><button class="more" data-share="${esc(p.id)}" title="${L("مشاركة","Share")}">🔗</button>${waBtn(p)}</div></div></article>`).join(""):`<div class="empty">${t("noProducts")}</div>`;
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));document.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>details(b.dataset.more));document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));document.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>shareProduct(b.dataset.share));
  openPending();
 }
 function add(id){let p=db.products.find(x=>x.id===id);if(!p||p.stock<=0)return toast(t("notAvailable"));let line=cart.find(x=>x.id===id);if(line){if(line.qty>=p.stock)return toast(t("noMoreStock"));line.qty++}else cart.push({id:p.id,qty:1});saveCart();toast(t("addedToCart"))}
-function details(id){let p=db.products.find(x=>x.id===id);if(!p)return;modal(`<h2>${esc(p.name)}</h2>${p.image?`<img src="${p.image}" style="width:100%;height:220px;object-fit:contain;background:var(--photoBg);border-radius:10px">`:`<div style="font-size:70px;text-align:center;background:var(--photoBg);padding:25px">${p.emoji||"📦"}</div>`}<p>${esc(p.description||t("noDescription"))}</p><p class="muted">${t("sellerLabel")}: ${esc(p.sellerName||t("participatingSeller"))} · ${t("stockLabel")}: ${p.stock}</p><h3>${priceHTML(p)}${p.discount>0?` <span class="off-badge" style="position:static;display:inline-block">-${p.discount}%</span>`:""}</h3><button class="submit" id="detailAdd">${t("addToCart")}</button><div class="actions" style="margin-top:8px"><button class="more" id="detailShare">🔗 ${L("مشاركة المنتج","Share product")}</button>${waBtn(p)}</div>`);$("detailAdd").onclick=()=>{add(id);close()};$("detailShare").onclick=()=>shareProduct(id)}
+function details(id){let p=db.products.find(x=>x.id===id);if(!p)return;modal(`<h2>${esc(p.name)}</h2>${p.image?`<img src="${safeImageURL(p.image)}" alt="${esc(p.name)}" loading="lazy" style="width:100%;height:220px;object-fit:contain;background:var(--photoBg);border-radius:10px">`:`<div style="font-size:70px;text-align:center;background:var(--photoBg);padding:25px">${p.emoji||"📦"}</div>`}<p>${esc(p.description||t("noDescription"))}</p><p class="muted">${t("sellerLabel")}: ${esc(p.sellerName||t("participatingSeller"))} · ${t("stockLabel")}: ${p.stock}</p><h3>${priceHTML(p)}${p.discount>0?` <span class="off-badge" style="position:static;display:inline-block">-${p.discount}%</span>`:""}</h3><button class="submit" id="detailAdd">${t("addToCart")}</button><div class="actions" style="margin-top:8px"><button class="more" id="detailShare">🔗 ${L("مشاركة المنتج","Share product")}</button>${waBtn(p)}</div>`);$("detailAdd").onclick=()=>{add(id);close()};$("detailShare").onclick=()=>shareProduct(id)}
 
 /* ---------------- login gate (full-page, shown before any browsing) ---------------- */
 function showApp(){
